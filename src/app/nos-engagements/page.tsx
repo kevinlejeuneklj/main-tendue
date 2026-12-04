@@ -1,6 +1,15 @@
 
 import Link from "next/link";
 
+const navigation = [
+  { label: "Accueil", href: "/" },
+  { label: "Demander de l'aide", href: "/demander-de-laide" },
+  { label: "Faire un don", href: "/faire-un-don" },
+  { label: "Notre association", href: "/notre-association" },
+  { label: "Nos engagements", href: "/nos-engagements" },
+  { label: "Contact", href: "/contact" },
+];
+
 const commitments = [
   {
     number: "01",
@@ -43,15 +52,49 @@ const commitments = [
 export default function NosEngagements() {
   return (
     <main className="min-h-screen bg-[#F5F0E7] text-[#254C3A]">
-      <header className="border-b border-[#254C3A]/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-2xl font-bold tracking-tight">
-            Main <span className="text-[#D9825B]">Tendue</span>
+      <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-3xl text-white">
+              ♡
+            </div>
+            <span className="text-xl font-extrabold leading-tight">
+              Main<br />Tendue
+            </span>
           </Link>
-          <Link href="/" className="text-sm font-semibold hover:text-[#D9825B]">
-            ← Retour à l'accueil
-          </Link>
+
+          <nav className="hidden items-center gap-5 lg:flex">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-bold transition hover:text-[#D98159] ${
+                  item.href === "/nos-engagements"
+                    ? "text-[#D98159]"
+                    : "text-[#254C3A]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        <nav className="flex gap-5 overflow-x-auto border-t border-[#254C3A]/10 px-5 py-3 lg:hidden">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`shrink-0 text-sm font-bold ${
+                item.href === "/nos-engagements"
+                  ? "text-[#D98159]"
+                  : "text-[#254C3A]"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
       <section className="px-6 py-24 text-center">
@@ -120,8 +163,40 @@ export default function NosEngagements() {
         </div>
       </section>
 
-      <footer className="border-t border-[#254C3A]/10 px-6 py-8 text-center text-sm text-[#254C3A]/60">
-        © 2026 Main Tendue — Personne ne devrait rester seul.
+      <footer className="bg-[#193D30] px-5 py-12 text-sm text-white/70">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+          <div>
+            <p className="text-lg font-extrabold text-white">Main Tendue</p>
+            <p className="mt-2">Personne ne devrait rester seul.</p>
+          </div>
+
+          <div>
+            <p className="font-bold text-white">Navigation</p>
+            <div className="mt-3 flex flex-col gap-2">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="font-bold text-white">Nos engagements</p>
+            <p className="mt-3 leading-6">
+              Solidarité, dignité, impartialité, confidentialité et
+              transparence dans chacune de nos actions.
+            </p>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-center text-xs">
+          © 2026 Main Tendue — Personne ne devrait rester seul.
+        </div>
       </footer>
     </main>
   );

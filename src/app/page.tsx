@@ -94,6 +94,7 @@ export default function Home() {
             <Link href="/faire-un-don" className="transition hover:text-[#E7926A]">Faire un don</Link>
             <Link href="/notre-association" className="transition hover:text-[#E7926A]">Notre association</Link>
             <Link href="/nos-engagements" className="transition hover:text-[#E7926A]">Nos engagements</Link>
+            <Link href="/contact" className="transition hover:text-[#E7926A]">Contact</Link>
           </nav>
 
           <Link
@@ -117,6 +118,7 @@ export default function Home() {
           <Link href="/faire-un-don" className="shrink-0">Faire un don</Link>
           <Link href="/notre-association" className="shrink-0">Notre association</Link>
           <Link href="/nos-engagements" className="shrink-0">Nos engagements</Link>
+          <Link href="/contact" className="shrink-0">Contact</Link>
         </nav>
       </header>
 
@@ -331,7 +333,7 @@ export default function Home() {
               <h4 className="font-bold text-[#E9B99B]">Agir avec nous</h4>
               <Link href="/demander-de-laide" className="text-white/70 hover:text-white">Demander de l'aide</Link>
               <Link href="/faire-un-don" className="text-white/70 hover:text-white">Faire un don</Link>
-              <a href="mailto:contact@maintendue.fr" className="text-white/70 hover:text-white">Nous écrire</a>
+              <Link href="/contact" className="text-white/70 hover:text-white">Contact</Link>
             </div>
           </div>
         </div>

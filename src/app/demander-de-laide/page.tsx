@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 const categories = [
   "Logement et loyer",
   "Électricité, gaz et eau",
@@ -9,25 +11,65 @@ const categories = [
   "Autre besoin essentiel",
 ];
 
+const navigation = [
+  { label: "Accueil", href: "/" },
+  { label: "Demander de l'aide", href: "/demander-de-laide" },
+  { label: "Faire un don", href: "/faire-un-don" },
+  { label: "Notre association", href: "/notre-association" },
+  { label: "Nos engagements", href: "/nos-engagements" },
+  { label: "Contact", href: "/contact" },
+];
+
 export default function DemanderDeLaide() {
   return (
     <main className="min-h-screen bg-[#F5F0E7] text-[#254C3A]">
-      <header className="border-b border-[#254C3A]/10 bg-[#FFFCF7]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
-          <a href="/" className="flex items-center gap-3">
+
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-2xl text-white">
               ♡
             </div>
             <span className="text-xl font-extrabold leading-tight">
               Main<br />Tendue
             </span>
-          </a>
-          <a href="/" className="text-sm font-bold hover:text-[#D98159]">
-            ← Retour à l'accueil
-          </a>
+          </Link>
+
+          <nav className="hidden items-center gap-5 text-xs font-semibold lg:flex xl:gap-6 xl:text-sm">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition hover:text-[#D98159]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <Link
+            href="/faire-un-don"
+            className="hidden rounded-full bg-[#254C3A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#193D30] sm:inline-flex"
+          >
+            Faire un don
+          </Link>
         </div>
+
+        <nav className="flex gap-5 overflow-x-auto px-5 pb-3 text-xs font-semibold lg:hidden">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="shrink-0 hover:text-[#D98159]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
+      {/* Hero */}
       <section className="bg-[#FFFCF7] px-5 py-16 text-center md:py-24">
         <span className="rounded-full bg-[#D9E3D8] px-4 py-2 text-xs font-bold uppercase tracking-widest">
           Vous n'êtes pas seul
@@ -42,6 +84,7 @@ export default function DemanderDeLaide() {
         </p>
       </section>
 
+      {/* Les étapes */}
       <section className="mx-auto max-w-6xl px-5 py-16 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           {[
@@ -69,6 +112,7 @@ export default function DemanderDeLaide() {
           ))}
         </div>
 
+        {/* Engagement et formulaire */}
         <div className="mt-16 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <aside>
             <span className="text-sm font-bold uppercase tracking-widest text-[#D98159]">
@@ -144,11 +188,36 @@ export default function DemanderDeLaide() {
         </div>
       </section>
 
-      <footer className="bg-[#193D30] px-5 py-10 text-center text-sm text-white/70">
-        <p className="font-bold text-white">Main Tendue</p>
-        <p className="mt-2">Personne ne devrait rester seul.</p>
-        <a href="/" className="mt-4 inline-block underline">Retour à l'accueil</a>
-        <p className="mt-6 text-xs">© 2026 Main Tendue — Projet associatif en construction.</p>
+      {/* Footer */}
+      <footer className="bg-[#193D30] px-5 py-12 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row">
+          <div>
+            <Link href="/" className="text-xl font-extrabold">Main Tendue</Link>
+            <p className="mt-3 text-sm leading-6 text-white/65">
+              Personne ne devrait rester seul.<br />
+              Un geste de chacun. Un soutien pour tous.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-10 text-sm">
+            <div className="flex flex-col gap-3">
+              <h3 className="font-bold text-[#E9B99B]">Découvrir</h3>
+              <Link href="/" className="text-white/70 hover:text-white">Accueil</Link>
+              <Link href="/notre-association" className="text-white/70 hover:text-white">Notre association</Link>
+              <Link href="/nos-engagements" className="text-white/70 hover:text-white">Nos engagements</Link>
+            </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="font-bold text-[#E9B99B]">Nous rejoindre</h3>
+              <Link href="/faire-un-don" className="text-white/70 hover:text-white">Faire un don</Link>
+              <Link href="/contact" className="text-white/70 hover:text-white">Contact</Link>
+              <Link href="/demander-de-laide" className="text-white/70 hover:text-white">Demander de l'aide</Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-center text-xs text-white/50">
+          © 2026 Main Tendue — Projet associatif en construction.
+        </div>
       </footer>
     </main>
   );

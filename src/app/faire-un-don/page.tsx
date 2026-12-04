@@ -1,9 +1,19 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const amounts = [5, 10, 20, 50];
+
+const navigation = [
+  { label: "Accueil", href: "/" },
+  { label: "Demander de l'aide", href: "/demander-de-laide" },
+  { label: "Faire un don", href: "/faire-un-don" },
+  { label: "Notre association", href: "/notre-association" },
+  { label: "Nos engagements", href: "/nos-engagements" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function FaireUnDon() {
   const [selectedAmount, setSelectedAmount] = useState(20);
@@ -15,20 +25,49 @@ export default function FaireUnDon() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E7] text-[#254C3A]">
-      <header className="border-b border-[#254C3A]/10 bg-[#FFFCF7]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
-          <a href="/" className="flex items-center gap-3">
+      <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-3xl text-white">
               ♡
             </div>
             <span className="text-xl font-extrabold leading-tight">
               Main<br />Tendue
             </span>
-          </a>
-          <a href="/" className="text-sm font-bold hover:text-[#D98159]">
-            ← Retour à l'accueil
-          </a>
+          </Link>
+
+          <nav className="hidden items-center gap-5 lg:flex">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-bold transition hover:text-[#D98159] ${
+                  item.href === "/faire-un-don"
+                    ? "text-[#D98159]"
+                    : "text-[#254C3A]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        <nav className="flex gap-5 overflow-x-auto border-t border-[#254C3A]/10 px-5 py-3 lg:hidden">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`shrink-0 text-sm font-bold ${
+                item.href === "/faire-un-don"
+                  ? "text-[#D98159]"
+                  : "text-[#254C3A]"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
       <section className="bg-[#FFFCF7] px-5 py-16 text-center md:py-24">
@@ -37,7 +76,8 @@ export default function FaireUnDon() {
         </span>
 
         <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
-          Votre générosité peut <span className="text-[#D98159]">changer les choses.</span>
+          Votre générosité peut{" "}
+          <span className="text-[#D98159]">changer les choses.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#64766C]">
@@ -74,17 +114,20 @@ export default function FaireUnDon() {
               {
                 icon: "♡",
                 title: "Un fonds commun",
-                description: "Les contributions sont réunies dans un fonds de solidarité.",
+                description:
+                  "Les contributions sont réunies dans un fonds de solidarité.",
               },
               {
                 icon: "✓",
                 title: "Une attribution attentive",
-                description: "Les demandes sont étudiées selon des critères définis et les ressources disponibles.",
+                description:
+                  "Les demandes sont étudiées selon des critères définis et les ressources disponibles.",
               },
               {
                 icon: "♧",
                 title: "Une gestion transparente",
-                description: "L'association souhaite rendre compte de l'utilisation des fonds de manière anonymisée.",
+                description:
+                  "L'association souhaite rendre compte de l'utilisation des fonds de manière anonymisée.",
               },
             ].map((item) => (
               <div key={item.title} className="flex gap-4">
@@ -150,7 +193,9 @@ export default function FaireUnDon() {
           </div>
 
           <div className="mt-6 rounded-xl bg-[#D9E3D8] p-4 text-center">
-            <p className="text-sm text-[#53665B]">Votre contribution envisagée</p>
+            <p className="text-sm text-[#53665B]">
+              Votre contribution envisagée
+            </p>
             <p className="mt-1 text-3xl font-extrabold">
               {displayedAmount > 0 && Number.isFinite(displayedAmount)
                 ? `${displayedAmount.toLocaleString("fr-FR")} €`
@@ -182,15 +227,39 @@ export default function FaireUnDon() {
         </p>
       </section>
 
-      <footer className="bg-[#193D30] px-5 py-10 text-center text-sm text-white/70">
-        <p className="font-bold text-white">Main Tendue</p>
-        <p className="mt-2">Personne ne devrait rester seul.</p>
-        <a href="/" className="mt-4 inline-block underline">
-          Retour à l'accueil
-        </a>
-        <p className="mt-6 text-xs">
+      <footer className="bg-[#193D30] px-5 py-12 text-sm text-white/70">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+          <div>
+            <p className="text-lg font-extrabold text-white">Main Tendue</p>
+            <p className="mt-2">Personne ne devrait rester seul.</p>
+          </div>
+
+          <div>
+            <p className="font-bold text-white">Navigation</p>
+            <div className="mt-3 flex flex-col gap-2">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="font-bold text-white">Notre engagement</p>
+            <p className="mt-3 leading-6">
+              Agir avec solidarité, dignité, impartialité et transparence.
+            </p>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-center text-xs">
           © 2026 Main Tendue — Projet associatif en construction.
-        </p>
+        </div>
       </footer>
     </main>
   );
