@@ -1,9 +1,5 @@
 
-const colors = {
-  green: "#254C3A",
-  orange: "#E7926A",
-  cream: "#F5F0E7",
-};
+import Link from "next/link";
 
 function HeartIcon({ size = 24 }: { size?: number }) {
   return (
@@ -49,25 +45,21 @@ const steps = [
     number: "01",
     title: "Vous nous contactez",
     description: "Vous nous expliquez votre situation et le besoin auquel vous faites face.",
-    icon: "01",
   },
   {
     number: "02",
     title: "Votre demande est étudiée",
     description: "Notre équipe examine votre situation avec attention et confidentialité.",
-    icon: "02",
   },
   {
     number: "03",
     title: "Une décision collective",
     description: "Les demandes sont évaluées selon des critères transparents et les fonds disponibles.",
-    icon: "03",
   },
   {
     number: "04",
     title: "Une aide concrète",
     description: "Si votre demande est acceptée, une aide adaptée peut être mise en place.",
-    icon: "04",
   },
 ];
 
@@ -83,32 +75,49 @@ const needs = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#F5F0E7] text-[#193D30]">
+
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#accueil" className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-white">
               <HandHeart size={30} />
             </div>
             <span className="text-xl font-extrabold leading-tight tracking-tight">
               Main<br />Tendue
             </span>
-          </a>
+          </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-semibold md:flex">
-            <a href="#accueil" className="transition hover:text-[#E7926A]">Accueil</a>
-            <a href="#aide" className="transition hover:text-[#E7926A]">Demander de l'aide</a>
-            <a href="#don" className="transition hover:text-[#E7926A]">Faire un don</a>
-            <a href="#association" className="transition hover:text-[#E7926A]">Notre association</a>
+          <nav className="hidden items-center gap-5 text-xs font-semibold lg:flex xl:gap-6 xl:text-sm">
+            <Link href="/" className="transition hover:text-[#E7926A]">Accueil</Link>
+            <Link href="/demander-de-laide" className="transition hover:text-[#E7926A]">Demander de l'aide</Link>
+            <Link href="/faire-un-don" className="transition hover:text-[#E7926A]">Faire un don</Link>
+            <Link href="/notre-association" className="transition hover:text-[#E7926A]">Notre association</Link>
+            <Link href="/nos-engagements" className="transition hover:text-[#E7926A]">Nos engagements</Link>
           </nav>
 
-          <a href="#espace" className="hidden rounded-full border border-[#254C3A]/20 px-5 py-2.5 text-sm font-bold transition hover:bg-[#254C3A] hover:text-white sm:inline-flex">
-            Mon espace
-          </a>
-          <a href="#aide" className="rounded-full bg-[#254C3A] px-4 py-2.5 text-sm font-bold text-white md:hidden">
+          <Link
+            href="/demander-de-laide"
+            className="hidden rounded-full bg-[#254C3A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#193D30] sm:inline-flex"
+          >
             Demander de l'aide
-          </a>
+          </Link>
+
+          <Link
+            href="/faire-un-don"
+            className="rounded-full bg-[#E7926A] px-4 py-2.5 text-sm font-bold text-white md:hidden"
+          >
+            Faire un don
+          </Link>
         </div>
+
+        <nav className="flex gap-5 overflow-x-auto px-5 pb-3 text-xs font-semibold lg:hidden">
+          <Link href="/" className="shrink-0">Accueil</Link>
+          <Link href="/demander-de-laide" className="shrink-0">Demander de l'aide</Link>
+          <Link href="/faire-un-don" className="shrink-0">Faire un don</Link>
+          <Link href="/notre-association" className="shrink-0">Notre association</Link>
+          <Link href="/nos-engagements" className="shrink-0">Nos engagements</Link>
+        </nav>
       </header>
 
       {/* Hero */}
@@ -131,14 +140,14 @@ export default function Home() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#aide" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#254C3A] px-7 py-4 font-bold text-white shadow-lg shadow-[#254C3A]/10 transition hover:-translate-y-1 hover:bg-[#193D30]">
+              <Link href="/demander-de-laide" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#254C3A] px-7 py-4 font-bold text-white shadow-lg shadow-[#254C3A]/10 transition hover:-translate-y-1 hover:bg-[#193D30]">
                 <HeartIcon size={21} />
                 Je demande de l'aide
-              </a>
-              <a href="#don" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#E7926A] px-7 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-[#D98159]">
+              </Link>
+              <Link href="/faire-un-don" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#E7926A] px-7 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-[#D98159]">
                 <HandHeart size={22} />
                 Je fais un don
-              </a>
+              </Link>
             </div>
 
             <p className="mt-5 text-sm text-[#718076]">
@@ -259,9 +268,9 @@ export default function Home() {
               Chaque contribution participe à un élan de solidarité collectif.
             </p>
           </div>
-          <a id="don" href="mailto:contact@maintendue.fr?subject=Faire%20un%20don" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#E7926A] px-8 py-4 font-bold text-white transition hover:bg-[#D98159]">
+          <Link href="/faire-un-don" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#E7926A] px-8 py-4 font-bold text-white transition hover:bg-[#D98159]">
             Faire un don <ArrowRight />
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -277,9 +286,9 @@ export default function Home() {
               Notre ambition est de mobiliser les élans de générosité pour apporter
               un soutien humain et concret.
             </p>
-            <a href="mailto:contact@maintendue.fr" className="mt-7 inline-flex items-center gap-2 font-bold text-[#254C3A] hover:text-[#D98159]">
+            <Link href="/notre-association" className="mt-7 inline-flex items-center gap-2 font-bold text-[#254C3A] hover:text-[#D98159]">
               En savoir plus <ArrowRight />
-            </a>
+            </Link>
           </div>
           <div className="rounded-[2rem] bg-[#D9E3D8] p-10 md:p-14">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#254C3A] text-white">
@@ -290,6 +299,9 @@ export default function Home() {
               Agir avec dignité, impartialité, confidentialité et transparence.
               Chaque situation mérite d'être écoutée.
             </p>
+            <Link href="/nos-engagements" className="mt-6 inline-flex items-center gap-2 font-bold text-[#254C3A] hover:text-[#D98159]">
+              Découvrir nos engagements <ArrowRight />
+            </Link>
           </div>
         </div>
       </section>
@@ -298,28 +310,32 @@ export default function Home() {
       <footer className="bg-[#193D30] px-5 py-12 text-white lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
-            <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <HandHeart size={34} />
               <span className="text-xl font-extrabold">Main Tendue</span>
-            </div>
+            </Link>
             <p className="mt-4 text-sm leading-6 text-white/65">
               Personne ne devrait rester seul.<br />
               Un geste de chacun. Un soutien pour tous.
             </p>
           </div>
+
           <div className="grid grid-cols-2 gap-10 text-sm">
             <div className="flex flex-col gap-3">
               <h4 className="font-bold text-[#E9B99B]">Découvrir</h4>
-              <a href="#association" className="text-white/70 hover:text-white">Notre association</a>
-              <a href="#accueil" className="text-white/70 hover:text-white">Accueil</a>
+              <Link href="/" className="text-white/70 hover:text-white">Accueil</Link>
+              <Link href="/notre-association" className="text-white/70 hover:text-white">Notre association</Link>
+              <Link href="/nos-engagements" className="text-white/70 hover:text-white">Nos engagements</Link>
             </div>
             <div className="flex flex-col gap-3">
-              <h4 className="font-bold text-[#E9B99B]">Nous contacter</h4>
+              <h4 className="font-bold text-[#E9B99B]">Agir avec nous</h4>
+              <Link href="/demander-de-laide" className="text-white/70 hover:text-white">Demander de l'aide</Link>
+              <Link href="/faire-un-don" className="text-white/70 hover:text-white">Faire un don</Link>
               <a href="mailto:contact@maintendue.fr" className="text-white/70 hover:text-white">Nous écrire</a>
-              <a href="#aide" className="text-white/70 hover:text-white">Demander de l'aide</a>
             </div>
           </div>
         </div>
+
         <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-xs text-white/50">
           © 2026 Main Tendue — Projet associatif en construction.
         </div>
@@ -327,4 +343,3 @@ export default function Home() {
     </main>
   );
 }
-
