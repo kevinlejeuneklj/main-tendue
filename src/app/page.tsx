@@ -321,7 +321,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-xs text-white/50">
-          © {new Date().getFullYear()} Main Tendue — Projet associatif en construction.
+          © 2026 Main Tendue — Projet associatif en construction.
         </div>
       </footer>
     </main>
