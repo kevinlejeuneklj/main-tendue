@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 
@@ -163,18 +162,18 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-xl">
             <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-[#E9B99B]/40 blur-3xl" />
             <div className="absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-[#D9E3D8] blur-3xl" />
-            <div className="relative flex min-h-[390px] flex-col items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#E9B99B] via-[#F5D9C4] to-[#D9E3D8] p-8 text-center shadow-xl md:min-h-[490px]">
+            <div className="relative flex min-h-[390px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#E9B99B] via-[#F5D9C4] to-[#D9E3D8] p-6 shadow-xl md:min-h-[490px] md:p-10">
               <div className="absolute left-8 top-8 h-20 w-20 rounded-full border border-white/50" />
               <div className="absolute bottom-10 right-8 h-32 w-32 rounded-full border border-white/50" />
-              <div className="relative flex h-52 w-52 items-center justify-center rounded-full border border-white/60 bg-white/30 shadow-inner backdrop-blur-sm">
-                <div className="flex h-36 w-36 items-center justify-center rounded-full bg-[#254C3A] text-[#F5F0E7] shadow-xl">
-                  <HandHeart size={100} />
-                </div>
+              <div className="relative flex w-full max-w-[390px] items-center justify-center rounded-[2rem] bg-white/75 p-4 shadow-lg backdrop-blur-sm md:p-6">
+                <Image
+                  src="/images/logo-main-tendue-carre.png"
+                  alt="Logo Main Tendue — Personne ne devrait rester seul."
+                  width={800}
+                  height={800}
+                  className="h-auto w-full object-contain"
+                />
               </div>
-              <p className="relative mt-8 max-w-xs text-xl font-bold leading-relaxed text-[#254C3A]">
-                La solidarité commence par une main tendue.
-              </p>
-              <span className="relative mt-2 text-sm text-[#53665B]">Ensemble, faisons la différence.</span>
             </div>
           </div>
         </div>
