@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 
 function HeartIcon({ size = 24 }: { size?: number }) {
   return (
@@ -79,13 +80,15 @@ export default function Home() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-white">
-              <HandHeart size={30} />
-            </div>
-            <span className="text-xl font-extrabold leading-tight tracking-tight">
-              Main<br />Tendue
-            </span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src="/images/logo-main-tendue.png"
+              alt="Main Tendue — Personne ne devrait rester seul."
+              width={360}
+              height={140}
+              priority
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           <nav className="hidden items-center gap-5 text-xs font-semibold lg:flex xl:gap-6 xl:text-sm">
@@ -312,10 +315,15 @@ export default function Home() {
       <footer className="bg-[#193D30] px-5 py-12 text-white lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
-            <Link href="/" className="flex items-center gap-3">
-              <HandHeart size={34} />
-              <span className="text-xl font-extrabold">Main Tendue</span>
-            </Link>
+            <div className="inline-block rounded-xl bg-white p-2">
+              <Image
+                src="/images/logo-main-tendue.png"
+                alt="Main Tendue"
+                width={300}
+                height={115}
+                className="h-16 w-auto object-contain"
+              />
+            </div>
             <p className="mt-4 text-sm leading-6 text-white/65">
               Personne ne devrait rester seul.<br />
               Un geste de chacun. Un soutien pour tous.

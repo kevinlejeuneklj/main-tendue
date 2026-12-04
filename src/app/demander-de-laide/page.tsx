@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 const categories = [
@@ -23,17 +24,18 @@ const navigation = [
 export default function DemanderDeLaide() {
   return (
     <main className="min-h-screen bg-[#F5F0E7] text-[#254C3A]">
-
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-2xl text-white">
-              ♡
-            </div>
-            <span className="text-xl font-extrabold leading-tight">
-              Main<br />Tendue
-            </span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src="/images/logo-main-tendue.png"
+              alt="Main Tendue — Personne ne devrait rester seul."
+              width={360}
+              height={140}
+              priority
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           <nav className="hidden items-center gap-5 text-xs font-semibold lg:flex xl:gap-6 xl:text-sm">
@@ -75,7 +77,8 @@ export default function DemanderDeLaide() {
           Vous n'êtes pas seul
         </span>
         <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
-          Vous traversez une période <span className="text-[#D98159]">difficile ?</span>
+          Vous traversez une période{" "}
+          <span className="text-[#D98159]">difficile ?</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#64766C]">
           Une facture imprévue, une difficulté à payer votre loyer ou une
@@ -91,23 +94,33 @@ export default function DemanderDeLaide() {
             {
               number: "01",
               title: "Vous nous expliquez",
-              description: "Présentez votre situation et le besoin pour lequel vous recherchez un soutien.",
+              description:
+                "Présentez votre situation et le besoin pour lequel vous recherchez un soutien.",
             },
             {
               number: "02",
               title: "Nous étudions votre demande",
-              description: "Votre situation est examinée avec attention, discrétion et impartialité.",
+              description:
+                "Votre situation est examinée avec attention, discrétion et impartialité.",
             },
             {
               number: "03",
               title: "Une décision collective",
-              description: "Une éventuelle aide dépend de l'étude de votre situation et des fonds disponibles.",
+              description:
+                "Une éventuelle aide dépend de l'étude de votre situation et des fonds disponibles.",
             },
           ].map((item) => (
-            <article key={item.number} className="rounded-3xl border border-[#254C3A]/10 bg-[#FFFCF7] p-7">
-              <span className="text-4xl font-extrabold text-[#E7926A]">{item.number}</span>
+            <article
+              key={item.number}
+              className="rounded-3xl border border-[#254C3A]/10 bg-[#FFFCF7] p-7"
+            >
+              <span className="text-4xl font-extrabold text-[#E7926A]">
+                {item.number}
+              </span>
               <h2 className="mt-5 text-xl font-bold">{item.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-[#718076]">{item.description}</p>
+              <p className="mt-3 text-sm leading-7 text-[#718076]">
+                {item.description}
+              </p>
             </article>
           ))}
         </div>
@@ -148,18 +161,36 @@ export default function DemanderDeLaide() {
 
             <div className="mt-7 space-y-5">
               <div>
-                <label className="mb-2 block text-sm font-semibold">Votre prénom</label>
-                <input disabled placeholder="Votre prénom" className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70" />
+                <label className="mb-2 block text-sm font-semibold">
+                  Votre prénom
+                </label>
+                <input
+                  disabled
+                  placeholder="Votre prénom"
+                  className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70"
+                />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold">Votre adresse e-mail</label>
-                <input disabled type="email" placeholder="exemple@email.com" className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70" />
+                <label className="mb-2 block text-sm font-semibold">
+                  Votre adresse e-mail
+                </label>
+                <input
+                  disabled
+                  type="email"
+                  placeholder="exemple@email.com"
+                  className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70"
+                />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold">Nature du besoin</label>
-                <select disabled className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70">
+                <label className="mb-2 block text-sm font-semibold">
+                  Nature du besoin
+                </label>
+                <select
+                  disabled
+                  className="w-full rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70"
+                >
                   <option>Sélectionner un besoin</option>
                   {categories.map((category) => (
                     <option key={category}>{category}</option>
@@ -168,8 +199,15 @@ export default function DemanderDeLaide() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold">Expliquez votre situation</label>
-                <textarea disabled rows={5} placeholder="Décrivez votre situation et le soutien dont vous auriez besoin..." className="w-full resize-none rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70" />
+                <label className="mb-2 block text-sm font-semibold">
+                  Expliquez votre situation
+                </label>
+                <textarea
+                  disabled
+                  rows={5}
+                  placeholder="Décrivez votre situation et le soutien dont vous auriez besoin..."
+                  className="w-full resize-none rounded-xl border border-[#254C3A]/15 bg-[#F5F0E7] px-4 py-3 text-sm opacity-70"
+                />
               </div>
 
               <div className="rounded-xl bg-[#D9E3D8] p-4 text-sm leading-6 text-[#254C3A]">
@@ -180,7 +218,10 @@ export default function DemanderDeLaide() {
                 </p>
               </div>
 
-              <button disabled className="w-full cursor-not-allowed rounded-full bg-[#254C3A]/40 px-6 py-4 font-bold text-white">
+              <button
+                disabled
+                className="w-full cursor-not-allowed rounded-full bg-[#254C3A]/40 px-6 py-4 font-bold text-white"
+              >
                 Déposer une demande — bientôt disponible
               </button>
             </div>
@@ -192,9 +233,21 @@ export default function DemanderDeLaide() {
       <footer className="bg-[#193D30] px-5 py-12 text-white">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row">
           <div>
-            <Link href="/" className="text-xl font-extrabold">Main Tendue</Link>
+            <Link
+              href="/"
+              className="inline-flex rounded-xl bg-white p-3"
+            >
+              <Image
+                src="/images/logo-main-tendue.png"
+                alt="Main Tendue"
+                width={300}
+                height={116}
+                className="h-16 w-auto object-contain"
+              />
+            </Link>
             <p className="mt-3 text-sm leading-6 text-white/65">
-              Personne ne devrait rester seul.<br />
+              Personne ne devrait rester seul.
+              <br />
               Un geste de chacun. Un soutien pour tous.
             </p>
           </div>
@@ -202,15 +255,39 @@ export default function DemanderDeLaide() {
           <div className="grid grid-cols-2 gap-10 text-sm">
             <div className="flex flex-col gap-3">
               <h3 className="font-bold text-[#E9B99B]">Découvrir</h3>
-              <Link href="/" className="text-white/70 hover:text-white">Accueil</Link>
-              <Link href="/notre-association" className="text-white/70 hover:text-white">Notre association</Link>
-              <Link href="/nos-engagements" className="text-white/70 hover:text-white">Nos engagements</Link>
+              <Link href="/" className="text-white/70 hover:text-white">
+                Accueil
+              </Link>
+              <Link
+                href="/notre-association"
+                className="text-white/70 hover:text-white"
+              >
+                Notre association
+              </Link>
+              <Link
+                href="/nos-engagements"
+                className="text-white/70 hover:text-white"
+              >
+                Nos engagements
+              </Link>
             </div>
             <div className="flex flex-col gap-3">
               <h3 className="font-bold text-[#E9B99B]">Nous rejoindre</h3>
-              <Link href="/faire-un-don" className="text-white/70 hover:text-white">Faire un don</Link>
-              <Link href="/contact" className="text-white/70 hover:text-white">Contact</Link>
-              <Link href="/demander-de-laide" className="text-white/70 hover:text-white">Demander de l'aide</Link>
+              <Link
+                href="/faire-un-don"
+                className="text-white/70 hover:text-white"
+              >
+                Faire un don
+              </Link>
+              <Link href="/contact" className="text-white/70 hover:text-white">
+                Contact
+              </Link>
+              <Link
+                href="/demander-de-laide"
+                className="text-white/70 hover:text-white"
+              >
+                Demander de l'aide
+              </Link>
             </div>
           </div>
         </div>

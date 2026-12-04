@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 const navigation = [
@@ -42,13 +43,15 @@ export default function NotreAssociation() {
     <main className="min-h-screen bg-[#F5F0E7] text-[#254C3A]">
       <header className="sticky top-0 z-50 border-b border-[#254C3A]/10 bg-[#FFFCF7]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#254C3A] text-3xl text-white">
-              ♡
-            </div>
-            <span className="text-xl font-extrabold leading-tight">
-              Main<br />Tendue
-            </span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src="/images/logo-main-tendue.png"
+              alt="Main Tendue — Personne ne devrait rester seul."
+              width={360}
+              height={140}
+              priority
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           <nav className="hidden items-center gap-5 lg:flex">
@@ -242,7 +245,18 @@ export default function NotreAssociation() {
       <footer className="bg-[#193D30] px-5 py-12 text-sm text-white/70">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
           <div>
-            <p className="text-lg font-extrabold text-white">Main Tendue</p>
+            <Link
+              href="/"
+              className="inline-flex rounded-xl bg-white p-3"
+            >
+              <Image
+                src="/images/logo-main-tendue.png"
+                alt="Main Tendue"
+                width={300}
+                height={116}
+                className="h-16 w-auto object-contain"
+              />
+            </Link>
             <p className="mt-2">Personne ne devrait rester seul.</p>
           </div>
 
